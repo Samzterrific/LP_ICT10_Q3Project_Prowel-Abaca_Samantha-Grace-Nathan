@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Players List</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ff5f6d,
+        #ffc371,
+        #fff75e,
+        #7cffcb,
+        #6a8cff,
+        #b36bff
+    );
+    min-height: 100vh;
+    padding-top: 90px;
+    margin: 0;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(
+        to right,
+        #fff5f5,
+        #fff8f0,
+        #fffff5,
+        #f4fff4,
+        #f4fcff,
+        #f5f8ff,
+        #faf5ff
+    );
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.nav-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+    margin-left: 20px;
+}
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.nav-btn:hover {
+    transform: scale(1.05);
+}
+
+.red { background: #f79ca3; color: black; }
+.blue { background: #8095d4; color: black; }
+.green { background: #fff694; color: black; }
+
+.players-container {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.players-container h2 {
+    margin-bottom: 10px;
+}
+
+.rainbow-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(
+        to right,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet
+    );
+    margin-bottom: 15px;
+}
+
+/* Dropdown animation */
+.players-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    text-align: left;
+    padding-left: 30px;
+    list-style-position: inside;
+    margin: 0;
+}
+
+.players-list.show {
+    max-height: 1000px;
+}
+
+.players-list-inner {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.ticker {
+    position: fixed;
+    top: 65px;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        to right,
+        #fff5f5,
+        #fff8f0,
+        #fffff5,
+        #f4fff4,
+        #f4fcff,
+        #f5f8ff,
+        #faf5ff
+    );
+    padding: 8px 0;
+    z-index: 999;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLoop 20s linear infinite;
+}
+
+.ticker-text {
+    white-space: nowrap;
+    padding-right: 60px;
+    font-weight: 600;
+    color: black;
+}
+
+/* Pause on hover */
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLoop {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-title">Intramurals SY 2025-2026</div>
+    <div class="nav-buttons">
+        <a href="signup.html" class="nav-btn red">Sign Up</a>
+        <a href="index.html" class="nav-btn blue">Team Checker</a>
+        <a href="players.html" class="nav-btn green">Players</a>
+    </div>
+</nav>
+
+<div class="ticker">
+    <div class="ticker-track">
+
+        <div class="ticker-text">
+            🏀 Intramurals 2025-2026 Registration is NOW OPEN! |
+            🏐 Volleyball Tryouts Next Week! |
+            ♟️ Chess matches coming soon! |
+            📢 Dont forget your Medical Clearance! |
+        </div>
+
+        <div class="ticker-text">
+            🏀 Intramurals 2025-2026 Registration is NOW OPEN! |
+            🏐 Volleyball Tryouts Next Week! |
+            ♟️ Chess matches coming soon! |
+            📢 Dont forget your Medical Clearance! |
+        </div>
+
+    </div>
+</div>
+
+<br><br>
+
+<div class="players-container">
+    <h2>Intramurals Players:</h2>
+
+    <button class="rainbow-btn" onclick="togglePlayers()">Click here</button>
+
+    <div class="players-list-inner">
+        <ol class="players-list" id="playersList">
+            <li>ABACA, Nathan Q. (Nate)</li>
+            <li>ALAVADO, Anthea Azelie C. (Thea)</li>
+            <li>ARENAL, Semaiah Bernice S. (Maiah)</li>
+            <li>AVENTAJADO, Anxela Elena L. (Anxela)</li>
+            <li>BUHAIN, Gabriella Marie (Gab)</li>
+            <li>CARPIO, Julianne P. (Joo)</li>
+            <li>CENON, Caiomey Lexi C. (Caoimey)</li>
+            <li>CRUZ, Athena Gabrielle B. (Athena)</li>
+            <li>DE LEON, Nikolo Rogaciano J. (Nikolo)</li>
+            <li>DE PERALTA, Chelsea Marie Sophia G. (Chelsea)</li>
+            <li>DEL BARRIO, Jercey Cristine E. (Jercey)</li>
+            <li>DIDA-AGUN, Sittie Ashlea D. (Sittie)</li>
+            <li>DUMLAO, Jarett Rhys O. (Jarett)</li>
+            <li>ESTAPIA, Alphonsus Jakob P.  (Jakob)</li>
+            <li>GALOPE, Cara Eleora S. (Chloe)</li>
+            <li>GALURA, Urielle Margaux (Urielle)</li>
+            <li>GUEVARRA, Aaron Matthew R. (Aaron)</li>
+            <li>GURANGO, John Angelo P. (Gelo)</li>
+            <li>LAZO, Ezra Ivanka C. (Ezra)</li>
+            <li>LIWAG, Quentin Jakob L. (Jakob)</li>
+            <li>MAGPANTAY, Trisha Anika L. (Anika)</li>
+            <li>MOYAEN, Mikhaila Jhudiel M. (Kaila)</li>
+            <li>PANUNCIALMAN, Xander S. (Xander)</li>
+            <li>PROWEL, Samantha Grace M. (Sam)</li>
+            <li>RAMOS, Pio Lorenzo P. (Pio)</li>
+            <li>SANNINO, Katelyn Josephina P. (Katelyn)</li>
+            <li>TECSON, Andrei Josef T. (Andrei)</li>
+            <li>ULIT, Hans Dylan B. (Hans)</li>
+        </ol>
+    </div>
+</div>
+
+<br>
+
+<center><img src="ruby.png" style="width: 1000px; height: 500px;"></center>
+
+<script>
+function togglePlayers() {
+    let list = document.getElementById("playersList");
+    list.classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Seatwork 2 Third Quarter</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ff5f6d,
+        #ffc371,
+        #fff75e,
+        #7cffcb,
+        #6a8cff,
+        #b36bff
+    );
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(
+        to right,
+        #fff5f5,
+        #fff8f0,
+        #fffff5,
+        #f4fff4,
+        #f4fcff,
+        #f5f8ff,
+        #faf5ff
+    );
+    z-index: 1000;
+}
+
+.nav-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.nav-btn:hover {
+    transform: scale(1.05);
+}
+
+.red { background: #f79ca3; color: black; }
+.blue { background: #8095d4; color: black; }
+.green { background: #fff694; color: black; }
+
+
+.ticker {
+    position: fixed;
+    top: 65px;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        to right,
+        #fff5f5,
+        #fff8f0,
+        #fffff5,
+        #f4fff4,
+        #f4fcff,
+        #f5f8ff,
+        #faf5ff
+    );
+    padding: 8px 0;
+    z-index: 999;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLoop 20s linear infinite;
+}
+
+.ticker-text {
+    white-space: nowrap;
+    padding-right: 60px;
+    font-weight: 600;
+    color: black;
+}
+
+/* Pause on hover */
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLoop {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ===== PAGE CONTENT ===== */
+body {
+    padding-top: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+/* ===== BUTTON ===== */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(
+        to right,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet
+    );
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== RESULT ===== */
+#result {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===== DROPDOWNS ===== */
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    appearance: none;
+    background: #f9f9f9;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+    border-color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-title">Intramurals SY 2025-2026</div>
+    <div class="nav-buttons">
+        <a href="signup.html" class="nav-btn red">Sign Up</a>
+        <a href="index.html" class="nav-btn blue">Team Checker</a>
+        <a href="players.html" class="nav-btn green">Players</a>
+    </div>
+</nav>
+
+<div class="ticker">
+    <div class="ticker-track">
+
+        <div class="ticker-text">
+            🏀 Intramurals 2025-2026 Registration is NOW OPEN! |
+            🏐 Volleyball Tryouts Next Week! |
+            ♟️ Chess matches coming soon! |
+            📢 Dont forget your Medical Clearance! |
+        </div>
+
+        <div class="ticker-text">
+            🏀 Intramurals 2025-2026 Registration is NOW OPEN! |
+            🏐 Volleyball Tryouts Next Week! |
+            ♟️ Chess matches coming soon! |
+            📢 Dont forget your Medical Clearance! |
+        </div>
+
+    </div>
+</div>
+
+<div class="container">
+    <h1>Team Checker</h1>
+
+    <br><br>
+
+    <div>Are you done with the online registration?</div>
+    <input type="radio" name="reg" value="yes"> Yes
+    <input type="radio" name="reg" value="no"> No
+
+    <br><br>
+
+    <div>Do you have the medical clearance from the clinic?</div>
+    <input type="radio" name="med" value="yes"> Yes
+    <input type="radio" name="med" value="no"> No
+
+    <br><br>
+
+    <div>What is your Grade & Section?</div>
+
+    <select id="grade">
+        <option value="7">Grade 7</option>
+        <option value="8">Grade 8</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+    </select>
+
+    <select id="section">
+        <option>Ruby</option>
+        <option>Emerald</option>
+        <option>Sapphire</option>
+        <option>Topaz</option>
+    </select>
+
+    <button onclick="checkEligibility()">Sign up</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkEligibility() {
+    let reg = document.querySelector('input[name="reg"]:checked')?.value;
+    let med = document.querySelector('input[name="med"]:checked')?.value;
+    let grade = document.getElementById("grade").value;
+    let section = document.getElementById("section").value;
+
+    let teams = ["Blue Bears", "Red Bulldogs", "Yellow Tigers", "Green Hornets"];
+    let team = teams[Math.floor(Math.random() * teams.length)];
+
+    let result = document.getElementById("result");
+
+    if (reg !== "yes") {
+        result.innerHTML = "❌ Please complete the online registration.";
+    } else if (med !== "yes") {
+        result.innerHTML = "❌ Please secure a medical clearance.";
+    } else {
+        result.innerHTML =
+        `Congratulations!<br>
+         Grade ${grade} - ${section}<br>
+         You are part of the <span style="color:orange">${team}</span>`;
+    }
+}
+</script>
+
+</body>
+</html>
